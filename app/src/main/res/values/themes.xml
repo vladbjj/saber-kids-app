@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SaberKids" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
+        <item name="android:statusBarColor">@color/primary</item>
+    </style>
+</resources>

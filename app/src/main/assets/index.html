@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Saber Kids: Educação Anos Iniciais</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cor:#5b8def}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#eef4ff 0%,#f7e9ff 50%,#e6fbff 100%);min-height:100vh;color:#22314a;padding:14px;-webkit-tap-highlight-color:transparent}
+.app{max-width:880px;margin:0 auto;display:flex;flex-direction:column;min-height:calc(100vh - 28px)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px 16px}
+.logo{font-size:1.35rem;font-weight:900;display:flex;align-items:center;gap:8px}
+.logo span{background:linear-gradient(90deg,#5b8def,#a06cd5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ano-tag{font-size:.82rem;font-weight:800;padding:7px 14px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(80,110,180,.15);color:var(--cor);display:none}
+.ano-tag.on{display:inline-block}
+.hero{text-align:center;padding:10px 8px 26px}
+.hero h1{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;margin-bottom:10px}
+.hero p{color:#5f7290;font-size:1rem;max-width:520px;margin:0 auto;line-height:1.5}
+.grid-anos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card-ano{background:#fff;border:3px solid transparent;border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer;box-shadow:0 8px 24px rgba(80,110,180,.12);transition:.22s;text-align:left;font-family:inherit;color:inherit}
+.card-ano:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 14px 30px rgba(80,110,180,.2)}
+.card-ano:active{transform:translateY(-1px) scale(.99)}
+.card-ano .emoji{font-size:2.1rem;margin-bottom:6px}
+.card-ano .nome{font-size:1.18rem;font-weight:900}
+.card-ano .sub{font-size:.82rem;color:#7b8aa5;font-weight:700}
+.card-ano .barra-mini{width:100%;height:8px;border-radius:99px;background:#eef2f9;margin-top:12px;overflow:hidden}
+.card-ano .barra-mini i{display:block;height:100%;background:var(--c);border-radius:99px;transition:.4s}
+.bims{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card-bim{background:#fff;border-radius:22px;padding:22px 18px;border:3px solid transparent;cursor:pointer;box-shadow:0 8px 24px rgba(80,110,180,.12);transition:.22s;text-align:left;font-family:inherit;color:inherit;display:flex;flex-direction:column;gap:6px}
+.card-bim:hover{transform:translateY(-4px);border-color:var(--cor)}
+.card-bim .tit{font-size:1.15rem;font-weight:900}
+.card-bim .qtd{font-size:.82rem;color:#7b8aa5;font-weight:700}
+.card-bim .mini{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.82rem;font-weight:800;color:var(--cor)}
+.pontos{display:flex;gap:4px}
+.pontos i{width:9px;height:9px;border-radius:50%;background:#e6ecf7}
+.pontos i.on{background:var(--cor)}
+.quiz-topo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.btn-icone{width:46px;height:46px;flex:0 0 46px;border:none;border-radius:14px;background:#fff;cursor:pointer;font-size:1.2rem;box-shadow:0 5px 16px rgba(80,110,180,.16);transition:.2s;display:grid;place-items:center}
+.btn-icone:hover{transform:translateY(-2px)}
+.trilha{flex:1;height:14px;border-radius:99px;background:#e3eaf6;overflow:hidden}
+.trilha i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cor),#a06cd5);transition:width .35s}
+.placar{font-weight:900;font-size:.95rem;background:#fff;padding:10px 15px;border-radius:14px;box-shadow:0 5px 16px rgba(80,110,180,.16);white-space:nowrap}
+.card-questao{background:#fff;border-radius:26px;padding:26px 22px;box-shadow:0 14px 34px rgba(80,110,180,.14)}
+.card-questao-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--cor) 14%,#fff);color:var(--cor)}
+.btn-ouvir{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--cor);background:color-mix(in srgb,var(--cor) 10%,#fff);color:var(--cor);padding:6px 14px;border-radius:99px;font-size:.84rem;font-weight:800;cursor:pointer;transition:.18s}
+.btn-ouvir:hover{transform:scale(1.04)}
+.card-questao h2{font-size:clamp(1.12rem,3.6vw,1.42rem);font-weight:900;line-height:1.4;margin-bottom:20px}
+.opcoes{display:flex;flex-direction:column;gap:11px}
+.opcao{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border-radius:17px;border:2.5px solid #e4eaf5;background:#fff;cursor:pointer;font-family:inherit;font-size:1.02rem;font-weight:700;color:#22314a;text-align:left;transition:.18s}
+.opcao:hover:not(:disabled){border-color:var(--cor);background:#f7faff;transform:translateX(5px)}
+.opcao:disabled{cursor:default}
+.letra{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--cor);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.92rem}
+.opcao .txt{flex:1}
+.opcao .icone{font-size:1.15rem;font-weight:900}
+.opcao.correta{border-color:#22c55e;background:#f0fdf4;animation:pulse .4s}
+.opcao.correta .letra{background:#22c55e}
+.opcao.errada{border-color:#ef4444;background:#fef2f2;animation:shake .4s}
+.opcao.errada .letra{background:#ef4444}
+.opcao.apagada{opacity:.5}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.feedback{margin-top:18px;border-radius:20px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;animation:sobe .3s}
+.feedback.ok{background:#f0fdf4;border:2.5px solid #86efac}
+.feedback.erro{background:#fff7ed;border:2.5px solid #fdba74}
+.feedback strong{font-size:1rem;line-height:1.4;flex:1;min-width:180px}
+@keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.btn-proxima{border:none;border-radius:15px;padding:14px 26px;font-family:inherit;font-size:1rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--cor),#a06cd5);cursor:pointer;box-shadow:0 8px 20px rgba(91,141,239,.35);transition:.2s}
+.btn-proxima:hover{transform:translateY(-2px)}
+.resultado{background:#fff;border-radius:26px;padding:32px 22px;text-align:center;box-shadow:0 14px 34px rgba(80,110,180,.14)}
+.resultado .estrelas{font-size:2.4rem;letter-spacing:6px;margin-bottom:8px}
+.resultado h2{font-size:1.5rem;font-weight:900;margin-bottom:6px}
+.resultado .msg{color:#5f7290;font-weight:700;margin-bottom:22px}
+.circulo{width:150px;height:150px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cor) calc(var(--p)*1%),#e9eef8 0);position:relative}
+.circulo::after{content:"";position:absolute;inset:13px;background:#fff;border-radius:50%}
+.circulo div{position:relative;z-index:1;text-align:center}
+.circulo .num{font-size:2.2rem;font-weight:900;line-height:1}
+.circulo .de{font-size:.85rem;font-weight:800;color:#7b8aa5}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{border:none;border-radius:15px;padding:15px 24px;font-family:inherit;font-size:.98rem;font-weight:900;cursor:pointer;transition:.2s}
+.btn-primario{color:#fff;background:linear-gradient(135deg,var(--cor),#a06cd5);box-shadow:0 8px 20px rgba(91,141,239,.35)}
+.btn-secundario{background:#eef2fa;color:#3c4d6b}
+.btn:hover{transform:translateY(-2px)}
+.revisao{margin-top:26px;text-align:left}
+.revisao h3{font-size:1rem;font-weight:900;margin-bottom:12px;color:#3c4d6b}
+.item-erro{background:#fff7f7;border-left:5px solid #ef4444;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item-erro .p{font-weight:800;font-size:.94rem;margin-bottom:6px}
+.item-erro .r{font-size:.86rem;font-weight:700;color:#166534}
+.item-erro .m{font-size:.86rem;font-weight:700;color:#b91c1c}
+.rodape{text-align:center;font-size:.78rem;font-weight:700;color:#93a2bb;padding:28px 0 8px;margin-top:auto}
+@media(max-width:420px){.card-questao{padding:20px 16px}.opcao{padding:13px 14px;font-size:.95rem}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <div class="logo">🎓 <span>Saber Kids</span></div>
+    <div class="ano-tag" id="anoTag"></div>
+  </header>
+  <main id="tela"></main>
+  <footer class="rodape">Saber Kids Educação Anos Iniciais 💡</footer>
+</div>
+
+<script>
+/* ========== PONTE NATIVA ANDROID TTS ========== */
+function falarTexto(texto) {
+  try {
+    if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+      window.AndroidTTS.speak(texto);
+    } else if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(texto);
+      u.lang = 'pt-BR';
+      window.speechSynthesis.speak(u);
+    }
+  } catch(e) {
+    console.error("Erro TTS:", e);
+  }
+}
+
+function pararTexto() {
+  try {
+    if (window.AndroidTTS && typeof window.AndroidTTS.stop === "function") {
+      window.AndroidTTS.stop();
+    } else if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+  } catch(e) {}
+}
+
+/* ========== BANCO DE QUESTÕES (6 NÍVEIS × 3 BIMESTRES × 18 QUESTÕES) ========== */
+const CONTEUDO = {
+pre: { bimestres: [
+[
+{d:"Cores",q:"Qual é a cor do céu em um dia sem nuvens?",o:["Azul","Verde","Vermelho","Roxo"],c:0},
+{d:"Matemática",q:"Quantas patas tem um cachorro?",o:["2","3","4","5"],c:2},
+{d:"Ciências",q:"Qual animal faz miau?",o:["Cachorro","Gato","Pato","Vaca"],c:1},
+{d:"Formas",q:"Qual forma tem 3 lados?",o:["Quadrado","Círculo","Triângulo","Retângulo"],c:2},
+{d:"Português",q:"Qual é a primeira letra do alfabeto?",o:["A","B","C","D"],c:0},
+{d:"Matemática",q:"Quantos dedos temos em uma mão?",o:["3","4","5","6"],c:2},
+{d:"Ciências",q:"Qual fruta é amarela e o macaco adora?",o:["Banana","Uva","Morango","Maçã"],c:0},
+{d:"Saúde",q:"O que usamos para escovar os dentes?",o:["Pente","Escova","Colher","Sabonete"],c:1},
+{d:"Cores",q:"Qual é a cor da banana madura?",o:["Azul","Amarela","Preta","Roxa"],c:1},
+{d:"Ciências",q:"Qual animal vive na água?",o:["Leão","Peixe","Gato","Galinha"],c:1},
+{d:"Matemática",q:"Quantas rodas tem uma bicicleta?",o:["1","2","3","4"],c:1},
+{d:"Formas",q:"Qual forma é redonda?",o:["Círculo","Quadrado","Triângulo","Estrela"],c:0},
+{d:"Português",q:"Qual destas letras é uma vogal?",o:["B","A","C","D"],c:1},
+{d:"Ciências",q:"Qual animal faz au au?",o:["Gato","Cachorro","Pato","Galo"],c:1},
+{d:"Matemática",q:"Quantos olhos nós temos?",o:["1","2","3","4"],c:1},
+{d:"Cores",q:"Qual é a cor do sol?",o:["Azul","Verde","Amarelo","Cinza"],c:2},
+{d:"Saúde",q:"O que colocamos nos pés?",o:["Luvas","Sapatos","Chapéu","Óculos"],c:1},
+{d:"Ciências",q:"Qual animal tem uma tromba bem comprida?",o:["Elefante","Girafa","Zebra","Urso"],c:0}
+],
+[
+{d:"Tempo",q:"Quantos dias tem uma semana?",o:["5","6","7","8"],c:2},
+{d:"Cores",q:"Qual é a cor da grama?",o:["Verde","Azul","Vermelha","Amarela"],c:0},
+{d:"Ciências",q:"Qual animal põe ovos?",o:["Galinha","Vaca","Cachorro","Gato"],c:0},
+{d:"Formas",q:"Qual forma tem 4 lados iguais?",o:["Triângulo","Quadrado","Círculo","Estrela"],c:1},
+{d:"Matemática",q:"Contando 1, 2, 3... qual número vem depois do 3?",o:["2","4","5","6"],c:1},
+{d:"Português",q:"Qual é a última letra do alfabeto?",o:["X","Y","Z","W"],c:2},
+{d:"Ciências",q:"O que a abelha produz?",o:["Leite","Mel","Ovo","Pão"],c:1},
+{d:"Ciências",q:"Qual animal é grande, cinza e tem orelhas enormes?",o:["Elefante","Coelho","Rato","Gato"],c:0},
+{d:"Tempo",q:"Em qual estação do ano faz mais frio?",o:["Verão","Outono","Inverno","Primavera"],c:2},
+{d:"Corpo",q:"Qual parte do corpo usamos para ver?",o:["Ouvido","Olhos","Boca","Nariz"],c:1},
+{d:"Cores",q:"Quantas cores tem o arco-íris?",o:["3","5","7","9"],c:2},
+{d:"Ciências",q:"Quem é maior: o elefante ou a formiga?",o:["Formiga","Elefante","São iguais","Nenhum"],c:1},
+{d:"Ciências",q:"Qual destas é uma fruta?",o:["Maçã","Cenoura","Batata","Alface"],c:0},
+{d:"Ciências",q:"O que a vaca nos dá?",o:["Ovos","Leite","Mel","Lã"],c:1},
+{d:"Ciências",q:"Qual animal salta e tem orelhas compridas?",o:["Coelho","Tartaruga","Peixe","Cobra"],c:0},
+{d:"Matemática",q:"Quantas patas tem uma aranha?",o:["4","6","8","10"],c:2},
+{d:"Português",q:"Qual letra vem depois do B?",o:["A","C","D","E"],c:1},
+{d:"Transporte",q:"Qual destes é um meio de transporte?",o:["Ônibus","Mesa","Cadeira","Geladeira"],c:0}
+],
+[
+{d:"Matemática",q:"Quantas pernas tem uma mesa?",o:["2","3","4","5"],c:2},
+{d:"Corpo",q:"Qual é a cor do nosso sangue?",o:["Azul","Verde","Vermelho","Amarelo"],c:2},
+{d:"Ciências",q:"Qual animal é conhecido como o rei da selva?",o:["Leão","Tigre","Macaco","Elefante"],c:0},
+{d:"Tempo",q:"Quantos meses tem um ano?",o:["10","11","12","13"],c:2},
+{d:"Formas",q:"Qual forma parece uma bola?",o:["Cubo","Esfera","Quadrado","Triângulo"],c:1},
+{d:"Escola",q:"O que usamos para escrever no caderno?",o:["Lápis","Garfo","Tesoura","Vassoura"],c:0},
+{d:"Ciências",q:"Qual animal tem casco e anda bem devagar?",o:["Tartaruga","Coelho","Cavalo","Gato"],c:0},
+{d:"Cores",q:"Qual é a cor da laranja?",o:["Azul","Roxa","Laranja","Preta"],c:2},
+{d:"Matemática",q:"Quantas rodas tem um carro?",o:["2","3","4","6"],c:2},
+{d:"Ciências",q:"Qual destes é um inseto?",o:["Formiga","Passarinho","Peixe","Cachorro"],c:0},
+{d:"Ciências",q:"Onde o peixe vive?",o:["Na terra","Na água","No ar","Na árvore"],c:1},
+{d:"Português",q:"Qual destas letras é uma vogal?",o:["E","F","G","H"],c:0},
+{d:"Alimentação",q:"Qual destes alimentos é doce?",o:["Chocolate","Sal","Alface","Arroz"],c:0},
+{d:"Ciências",q:"Qual animal faz quack quack?",o:["Pato","Galo","Vaca","Cavalo"],c:0},
+{d:"Formas",q:"Quantos lados tem um triângulo?",o:["2","3","4","5"],c:1},
+{d:"Ciências",q:"Do que a planta precisa para crescer?",o:["Água e luz","Brinquedos","Sapatos","Livros"],c:0},
+{d:"Brinquedos",q:"Qual destes é um brinquedo?",o:["Bola","Panela","Chave","Relógio"],c:0},
+{d:"Matemática",q:"Qual é o oposto de grande?",o:["Alto","Pequeno","Gordo","Bonito"],c:1}
+]
+]},
+"1": { bimestres: [
+[
+{d:"Português",q:"Quantas letras tem a palavra BOLA?",o:["3","4","5","6"],c:1},
+{d:"Matemática",q:"Quanto é 2 + 3?",o:["4","5","6","7"],c:1},
+{d:"Português",q:"Qual é a primeira letra da palavra CASA?",o:["A","C","S","H"],c:1},
+{d:"Matemática",q:"Quanto é 5 - 2?",o:["2","3","4","7"],c:1},
+{d:"Português",q:"Quantas sílabas tem a palavra MENINO?",o:["1","2","3","4"],c:2},
+{d:"Matemática",q:"Quanto é 1 + 1 + 1?",o:["2","3","4","1"],c:1},
+{d:"Português",q:"Qual palavra começa com a letra M?",o:["Mesa","Bola","Casa","Dado"],c:0},
+{d:"Matemática",q:"Quanto é 4 + 4?",o:["6","7","8","9"],c:2},
+{d:"Português",q:"Qual é a vogal da palavra PÉ?",o:["P","E","É","PE"],c:1},
+{d:"Matemática",q:"Quanto é 6 - 3?",o:["2","3","4","9"],c:1},
+{d:"Português",q:"Quantas letras tem o alfabeto?",o:["24","25","26","27"],c:2},
+{d:"Matemática",q:"Quanto é 3 + 2?",o:["4","5","6","1"],c:1},
+{d:"Português",q:"Qual palavra rima com GATO?",o:["Pato","Casa","Bola","Mesa"],c:0},
+{d:"Matemática",q:"Quanto é 10 - 5?",o:["4","5","6","15"],c:1},
+{d:"Matemática",q:"Quantos dedos temos nas duas mãos?",o:["5","8","10","12"],c:2},
+{d:"Português",q:"Qual letra vem antes do D?",o:["B","C","E","F"],c:1},
+{d:"Matemática",q:"Quanto é 7 + 2?",o:["8","9","10","5"],c:1},
+{d:"Matemática",q:"Qual destes números é par?",o:["3","5","4","7"],c:2}
+],
+[
+{d:"Matemática",q:"Quanto é 8 + 1?",o:["7","8","9","10"],c:2},
+{d:"Matemática",q:"Qual número vem depois do 19?",o:["18","20","21","29"],c:1},
+{d:"Matemática",q:"Quanto é 9 - 4?",o:["3","4","5","6"],c:2},
+{d:"Português",q:"Quantas sílabas tem a palavra ESCOLA?",o:["2","3","4","5"],c:1},
+{d:"Português",q:"Qual palavra está no plural?",o:["Bola","Bolas","Bolinha","Bolaço"],c:1},
+{d:"Matemática",q:"Quanto é 5 + 5?",o:["9","10","11","8"],c:1},
+{d:"Matemática",q:"Qual número é maior: 12 ou 21?",o:["12","21","São iguais","Nenhum"],c:1},
+{d:"Matemática",q:"Quanto é 10 - 7?",o:["2","3","4","7"],c:1},
+{d:"Tempo",q:"Qual destes é um dia da semana?",o:["Segunda-feira","Janeiro","Verão","Julho"],c:0},
+{d:"Tempo",q:"Quantos meses tem o ano?",o:["10","11","12","13"],c:2},
+{d:"Matemática",q:"Quanto é 2 + 2 + 2?",o:["4","5","6","8"],c:2},
+{d:"Português",q:"Qual palavra começa com a letra P?",o:["Pipa","Mala","Gato","Sino"],c:0},
+{d:"Matemática",q:"Quanto é 15 - 5?",o:["5","10","11","20"],c:1},
+{d:"Matemática",q:"Qual é a metade de 4?",o:["1","2","3","4"],c:1},
+{d:"Ciências",q:"Qual fruta começa com a letra A?",o:["Abacaxi","Banana","Uva","Melancia"],c:0},
+{d:"Matemática",q:"Quanto é 6 + 4?",o:["9","10","11","2"],c:1},
+{d:"Ciências",q:"Quantas patas tem um gato?",o:["2","3","4","5"],c:2},
+{d:"Matemática",q:"Qual número fica entre 7 e 9?",o:["6","8","10","5"],c:1}
+],
+[
+{d:"Matemática",q:"Quanto é 12 + 3?",o:["14","15","16","9"],c:1},
+{d:"Matemática",q:"Quanto é 20 - 10?",o:["5","10","20","30"],c:1},
+{d:"Formas",q:"Quantos lados tem um quadrado?",o:["3","4","5","6"],c:1},
+{d:"Português",q:"Qual palavra tem 2 sílabas?",o:["Casa","Borboleta","Sol","Abacaxi"],c:0},
+{d:"Matemática",q:"Quanto é 11 + 5?",o:["15","16","17","6"],c:1},
+{d:"Matemática",q:"Qual número vem antes do 30?",o:["28","29","31","20"],c:1},
+{d:"Matemática",q:"Quanto é 18 - 8?",o:["8","9","10","26"],c:2},
+{d:"Matemática",q:"Qual é maior: 45 ou 54?",o:["45","54","Iguais","Nenhum"],c:1},
+{d:"Português",q:"Qual palavra rima com LUA?",o:["Rua","Mesa","Pato","Bola"],c:0},
+{d:"Matemática",q:"Quanto é 9 + 9?",o:["16","17","18","19"],c:2},
+{d:"Tempo",q:"Quantas horas tem um dia?",o:["12","20","24","30"],c:2},
+{d:"Matemática",q:"Qual é a metade de 10?",o:["4","5","6","20"],c:1},
+{d:"Ciências",q:"Qual destes animais é um mamífero?",o:["Cachorro","Sapo","Peixe","Galinha"],c:0},
+{d:"Matemática",q:"Quanto é 14 + 6?",o:["18","19","20","21"],c:2},
+{d:"Matemática",q:"Qual é o dobro de 5?",o:["5","10","15","25"],c:1},
+{d:"Português",q:"Qual palavra está no singular?",o:["Flores","Flor","Floresta","Florir"],c:1},
+{d:"Geografia",q:"Quantas cores tem a bandeira do Brasil?",o:["2","3","4","5"],c:2},
+{d:"Matemática",q:"Quanto é 16 - 6?",o:["6","10","11","22"],c:1}
+]
+]},
+"2": { bimestres: [
+[
+{d:"Matemática",q:"Quanto é 25 + 13?",o:["37","38","39","12"],c:1},
+{d:"Matemática",q:"Quanto é 47 - 15?",o:["22","32","42","62"],c:1},
+{d:"Matemática",q:"Qual número é formado por 3 centenas e 2 dezenas?",o:["32","302","320","230"],c:2},
+{d:"Matemática",q:"Quanto é 6 x 2?",o:["8","10","12","14"],c:2},
+{d:"Português",q:"Qual palavra é um substantivo?",o:["Cadeira","Correr","Bonito","Rapidamente"],c:0},
+{d:"Matemática",q:"Quanto é 34 + 26?",o:["50","60","70","62"],c:1},
+{d:"Matemática",q:"Quanto é 50 - 23?",o:["27","33","37","23"],c:0},
+{d:"Formas",q:"Quantos lados tem um pentágono?",o:["4","5","6","7"],c:1},
+{d:"Matemática",q:"Quanto é 5 x 3?",o:["8","12","15","18"],c:2},
+{d:"Matemática",q:"Quanto é 19 + 19?",o:["28","38","39","18"],c:1},
+{d:"Português",q:"Qual palavra é um adjetivo?",o:["Bonito","Mesa","Correr","Cidade"],c:0},
+{d:"Matemática",q:"Quanto é 72 - 40?",o:["22","32","42","112"],c:1},
+{d:"Matemática",q:"Quanto é 10 x 2?",o:["12","20","22","102"],c:1},
+{d:"Matemática",q:"Qual é o dobro de 15?",o:["20","25","30","45"],c:2},
+{d:"Matemática",q:"Qual número é maior: 305 ou 350?",o:["305","350","Iguais","Nenhum"],c:1},
+{d:"Matemática",q:"Quanto é 4 x 4?",o:["8","12","16","20"],c:2},
+{d:"Português",q:"Qual palavra está escrita corretamente?",o:["Caza","Casa","Kasa","Cazza"],c:1},
+{d:"Matemática",q:"Quanto é 63 + 27?",o:["80","89","90","91"],c:2}
+],
+[
+{d:"Matemática",q:"Quanto é 3 x 5?",o:["10","12","15","18"],c:2},
+{d:"Matemática",q:"Quanto é 81 - 27?",o:["54","58","64","56"],c:0},
+{d:"Matemática",q:"Qual é o triplo de 4?",o:["7","8","12","16"],c:2},
+{d:"Tempo",q:"Quantos minutos tem uma hora?",o:["30","45","60","100"],c:2},
+{d:"Português",q:"Qual é o plural de ANIMAL?",o:["Animais","Animales","Animals","Animal"],c:0},
+{d:"Matemática",q:"Quanto é 45 + 38?",o:["73","83","93","82"],c:1},
+{d:"Matemática",q:"Quanto é 7 x 2?",o:["9","12","14","16"],c:2},
+{d:"Matemática",q:"Qual é a metade de 20?",o:["5","10","15","40"],c:1},
+{d:"Formas",q:"Qual destes é um sólido geométrico?",o:["Cubo","Círculo","Triângulo","Quadrado"],c:0},
+{d:"Matemática",q:"Quanto é 96 - 48?",o:["38","48","58","144"],c:1},
+{d:"Português",q:"Qual palavra tem acento gráfico?",o:["Café","Casa","Bola","Mesa"],c:0},
+{d:"Matemática",q:"Quanto é 6 x 5?",o:["11","25","30","35"],c:2},
+{d:"Tempo",q:"Quantos dias tem o mês de janeiro?",o:["28","30","31","29"],c:2},
+{d:"Matemática",q:"Quanto é 55 + 45?",o:["90","100","110","95"],c:1},
+{d:"Matemática",q:"Quanto é 8 x 0?",o:["0","8","80","1"],c:0},
+{d:"Matemática",q:"Qual é a terça parte de 9?",o:["2","3","4","6"],c:1},
+{d:"Português",q:"Qual palavra é um verbo?",o:["Correr","Mesa","Bonito","Cidade"],c:0},
+{d:"Matemática",q:"Quanto é 100 - 37?",o:["63","67","73","137"],c:0}
+],
+[
+{d:"Matemática",q:"Quanto é 9 x 3?",o:["24","27","29","36"],c:1},
+{d:"Matemática",q:"Quanto é 120 - 45?",o:["65","70","75","85"],c:2},
+{d:"Matemática",q:"Qual é o quádruplo de 5?",o:["9","15","20","25"],c:2},
+{d:"Tempo",q:"Quantos meses do ano têm 30 dias?",o:["2","3","4","5"],c:2},
+{d:"Português",q:"Qual é o coletivo de PEIXES?",o:["Cardume","Matilha","Alcateia","Enxame"],c:0},
+{d:"Matemática",q:"Quanto é 7 x 4?",o:["24","26","28","32"],c:2},
+{d:"Matemática",q:"Quanto é 234 + 132?",o:["356","366","376","346"],c:1},
+{d:"Matemática",q:"Qual fração representa a metade?",o:["1/2","1/3","1/4","2/3"],c:0},
+{d:"Matemática",q:"Quanto é 8 x 5?",o:["35","40","45","50"],c:1},
+{d:"Matemática",q:"Qual é o maior número de 3 algarismos?",o:["900","990","999","1000"],c:2},
+{d:"Português",q:"Qual palavra é um substantivo próprio?",o:["Brasil","Menino","Cidade","Escola"],c:0},
+{d:"Matemática",q:"Quanto é 500 - 250?",o:["150","200","250","300"],c:2},
+{d:"Matemática",q:"Qual é o dobro de 25?",o:["30","45","50","75"],c:2},
+{d:"Tempo",q:"Quantos segundos tem 1 minuto?",o:["30","50","60","100"],c:2},
+{d:"Matemática",q:"Quanto é 6 x 6?",o:["12","30","36","42"],c:2},
+{d:"Formas",q:"Qual figura tem 6 lados?",o:["Pentágono","Hexágono","Octógono","Quadrado"],c:1},
+{d:"Matemática",q:"Quanto é 250 + 150?",o:["300","350","400","450"],c:2},
+{d:"Português",q:"Qual palavra rima com CORAÇÃO?",o:["Canção","Casa","Bola","Mesa"],c:0}
+]
+]},
+"3": { bimestres: [
+[
+{d:"Matemática",q:"Quanto é 8 x 7?",o:["48","54","56","64"],c:2},
+{d:"Matemática",q:"Quanto é 456 + 234?",o:["680","690","700","670"],c:1},
+{d:"Matemática",q:"Quanto é 900 - 375?",o:["525","535","575","625"],c:0},
+{d:"Matemática",q:"Qual é a metade de 48?",o:["22","24","26","28"],c:1},
+{d:"Formas",q:"Quantos lados tem um octógono?",o:["6","7","8","9"],c:2},
+{d:"Ciências",q:"Qual órgão bombeia o sangue pelo corpo?",o:["Pulmão","Coração","Estômago","Cérebro"],c:1},
+{d:"Matemática",q:"Qual é o valor do algarismo 5 no número 1523?",o:["5","50","500","5000"],c:2},
+{d:"Matemática",q:"Quanto é 12 x 3?",o:["36","32","42","24"],c:0},
+{d:"Português",q:"Qual é o plural de CIDADÃO?",o:["Cidadãos","Cidadões","Cidadãs","Cidadans"],c:0},
+{d:"Matemática",q:"Quanto é 1000 - 1?",o:["99","999","1001","900"],c:1},
+{d:"Matemática",q:"A fração 1/4 é lida como:",o:["Um meio","Um terço","Um quarto","Um quinto"],c:2},
+{d:"Matemática",q:"Quanto é 7 x 8?",o:["48","54","56","64"],c:2},
+{d:"Matemática",q:"Quanto é 345 + 255?",o:["590","600","610","500"],c:1},
+{d:"Português",q:"Qual palavra é um adjetivo?",o:["Feliz","Cadeira","Correr","Cidade"],c:0},
+{d:"Matemática",q:"Quanto é 6 x 9?",o:["45","54","56","63"],c:1},
+{d:"Matemática",q:"Quantos centímetros tem 1 metro?",o:["10","50","100","1000"],c:2},
+{d:"Matemática",q:"Qual é o triplo de 30?",o:["60","90","120","33"],c:1},
+{d:"Matemática",q:"Qual é o sucessor de 499?",o:["498","500","501","499"],c:1}
+],
+[
+{d:"Matemática",q:"Quanto é 72 ÷ 8?",o:["7","8","9","12"],c:2},
+{d:"Matemática",q:"Quanto é 11 x 11?",o:["111","121","131","144"],c:1},
+{d:"Matemática",q:"Quanto é 678 - 349?",o:["329","339","319","349"],c:0},
+{d:"Matemática",q:"Qual é o dobro de 150?",o:["250","300","350","450"],c:1},
+{d:"Matemática",q:"A fração 3/4 é lida como:",o:["Três meios","Três terços","Três quartos","Três quintos"],c:2},
+{d:"Matemática",q:"Quanto é 45 ÷ 5?",o:["7","8","9","10"],c:2},
+{d:"Matemática",q:"Quanto é 1234 + 876?",o:["2110","2010","2210","2111"],c:0},
+{d:"Ciências",q:"Qual é o estado físico da água no gelo?",o:["Sólido","Líquido","Gasoso","Pastoso"],c:0},
+{d:"Matemática",q:"Na divisão 10 ÷ 3, qual é o resto?",o:["0","1","2","3"],c:1},
+{d:"Matemática",q:"Quanto é 15 x 4?",o:["45","50","60","65"],c:2},
+{d:"Português",q:"Qual é o coletivo de LIVROS?",o:["Biblioteca","Cardume","Matilha","Enxame"],c:0},
+{d:"Matemática",q:"Quanto é 800 - 456?",o:["344","354","444","356"],c:0},
+{d:"Matemática",q:"Qual é a quarta parte de 100?",o:["20","25","40","50"],c:1},
+{d:"Matemática",q:"Quanto é 7 x 7?",o:["42","47","49","56"],c:2},
+{d:"Matemática",q:"Qual é o perimeter de um quadrado de lado 5 cm?",o:["10 cm","15 cm","20 cm","25 cm"],c:2},
+{d:"Português",q:"Qual verbo está no passado?",o:["Cantou","Canta","Cantar","Cantando"],c:0},
+{d:"Matemática",q:"Quanto é 144 ÷ 12?",o:["10","11","12","14"],c:2},
+{d:"Matemática",q:"Qual é o número romano que representa 10?",o:["V","X","L","C"],c:1}
+],
+[
+{d:"Matemática",q:"Quanto é 25 x 4?",o:["90","100","110","125"],c:1},
+{d:"Matemática",q:"Quanto é 1000 - 568?",o:["432","442","532","468"],c:0},
+{d:"Matemática",q:"Qual é a área de um quadrado de lado 4 cm?",o:["8 cm²","12 cm²","16 cm²","20 cm²"],c:2},
+{d:"Matemática",q:"Quanto é 96 ÷ 8?",o:["10","11","12","13"],c:2},
+{d:"Matemática",q:"Qual número decimal representa 1/2?",o:["0,1","0,2","0,5","1,0"],c:2},
+{d:"Matemática",q:"Quanto é 13 x 5?",o:["55","60","65","75"],c:2},
+{d:"Matemática",q:"Quanto é 750 + 250?",o:["900","950","1000","1050"],c:2},
+{d:"Ciências",q:"Quantos gramas tem 1 quilograma?",o:["10","100","1000","10 000"],c:2},
+{d:"Matemática",q:"Qual é o sucessor de 2999?",o:["2998","3000","3001","3999"],c:1},
+{d:"Matemática",q:"Quanto é 8 x 12?",o:["86","92","96","108"],c:2},
+{d:"Matemática",q:"Qual fração é equivalente a 2/4?",o:["1/2","1/3","2/3","3/4"],c:0},
+{d:"Matemática",q:"Quanto é 600 - 275?",o:["315","325","335","375"],c:1},
+{d:"Matemática",q:"Qual é o triplo de 45?",o:["90","125","135","145"],c:2},
+{d:"História",q:"Quem descobriu o Brasil em 1500?",o:["Pedro Álvares Cabral","Dom Pedro I","Tiradentes","Getúlio Vargas"],c:0},
+{d:"Matemática",q:"Quanto é 5 x 20?",o:["25","100","105","120"],c:1},
+{d:"Matemática",q:"Qual é o número romano que representa 50?",o:["V","X","L","C"],c:2},
+{d:"Matemática",q:"Quanto é 360 ÷ 6?",o:["50","60","70","66"],c:1},
+{d:"Matemática",q:"Quantos centímetros tem meio metro?",o:["25 cm","50 cm","100 cm","500 cm"],c:1}
+]
+]},
+"4": { bimestres: [
+[
+{d:"Matemática",q:"Quanto é 3456 + 2345?",o:["5791","5801","5811","5799"],c:1},
+{d:"Matemática",q:"Quanto é 5000 - 2789?",o:["2211","2221","2311","2789"],c:0},
+{d:"Matemática",q:"Quanto é 234 x 3?",o:["602","702","712","672"],c:1},
+{d:"Matemática",q:"Qual é o valor posicional do 7 em 47 302?",o:["7","70","700","7000"],c:3},
+{d:"Matemática",q:"Quanto é 144 ÷ 12?",o:["11","12","13","14"],c:1},
+{d:"Matemática",q:"Qual fração é equivalente a 3/6?",o:["1/2","1/3","2/3","3/4"],c:0},
+{d:"Matemática",q:"Quanto é 25 x 12?",o:["250","300","325","350"],c:1},
+{d:"Matemática",q:"Qual número decimal representa 3/10?",o:["0,03","0,3","3,0","0,13"],c:1},
+{d:"Matemática",q:"Quanto é 1234 + 4321?",o:["5555","5455","5565","6555"],c:0},
+{d:"Matemática",q:"Qual é o perímetro de um retângulo de 6 cm por 4 cm?",o:["10 cm","20 cm","24 cm","28 cm"],c:1},
+{d:"Matemática",q:"Quanto é 81 ÷ 9?",o:["7","8","9","11"],c:2},
+{d:"Matemática",q:"Qual é a área de um retângulo de 6 cm por 4 cm?",o:["10 cm²","20 cm²","24 cm²","28 cm²"],c:2},
+{d:"Geografia",q:"Qual é o rio mais extenso do Brasil?",o:["Rio Amazonas","Rio Tietê","Rio São Francisco","Rio Paraná"],c:0},
+{d:"Matemática",q:"Quanto é 125 x 8?",o:["800","900","1000","1200"],c:2},
+{d:"Matemática",q:"Qual é o triplo de 250?",o:["500","650","750","850"],c:2},
+{d:"Ciências",q:"Qual é o maior órgão do corpo humano?",o:["Pele","Fígado","Pulmão","Coração"],c:0},
+{d:"Matemática",q:"Quanto é 7000 - 3456?",o:["3444","3544","3644","4544"],c:1},
+{d:"Matemática",q:"Qual é o dobro de 1250?",o:["2250","2500","2750","3000"],c:1}
+],
+[
+{d:"Matemática",q:"Quanto é 456 x 4?",o:["1624","1724","1824","1924"],c:2},
+{d:"Matemática",q:"Quanto é 2436 ÷ 6?",o:["306","406","416","506"],c:1},
+{d:"Matemática",q:"Quanto é 0,5 + 0,25?",o:["0,30","0,55","0,75","0,80"],c:2},
+{d:"Matemática",q:"A fração decimal de 0,7 é:",o:["1/7","7/10","7/100","70/10"],c:1},
+{d:"Matemática",q:"Quanto é 2345 + 4321?",o:["6666","6566","6676","6665"],c:0},
+{d:"Matemática",q:"Qual número é maior: 3,5 ou 3,05?",o:["3,5","3,05","Iguais","Nenhum"],c:0},
+{d:"Matemática",q:"Quanto é 12 x 15?",o:["150","170","180","190"],c:2},
+{d:"Português",q:"Na frase “O menino corre”, qual é o sujeito?",o:["O menino","corre","O","menino corre"],c:0},
+{d:"Matemática",q:"Quanto é 2,5 + 1,5?",o:["3,0","3,5","4,0","4,5"],c:2},
+{d:"Matemática",q:"Qual é o perímetro de um triângulo equilátero de lado 7 cm?",o:["14 cm","21 cm","28 cm","49 cm"],c:1},
+{d:"Matemática",q:"Quanto é 5432 - 1234?",o:["4098","4198","4298","4398"],c:1},
+{d:"Matemática",q:"Qual é a metade de 0,8?",o:["0,2","0,3","0,4","0,8"],c:2},
+{d:"História",q:"Em que ano o Brasil foi descoberto?",o:["1500","1600","1808","1889"],c:0},
+{d:"Matemática",q:"Um ângulo de 90° é chamado de:",o:["Agudo","Reto","Obtuso","Raso"],c:1},
+{d:"Matemática",q:"Quanto é 3600 ÷ 12?",o:["200","250","300","360"],c:2},
+{d:"Matemática",q:"Quanto é 10% de 200?",o:["2","10","20","40"],c:2},
+{d:"Matemática",q:"Quanto é 6789 + 3211?",o:["9990","9999","10 000","10 010"],c:2},
+{d:"Matemática",q:"Qual é o triplo de 1,5?",o:["3,0","4,0","4,5","5,0"],c:2}
+],
+[
+{d:"Matemática",q:"Quanto é 25% de 400?",o:["25","50","100","200"],c:2},
+{d:"Matemática",q:"Quanto é 7,5 + 2,5?",o:["9,0","9,5","10,0","10,5"],c:2},
+{d:"Matemática",q:"Quanto é 123 x 12?",o:["1376","1476","1576","1676"],c:1},
+{d:"Matemática",q:"Qual é a área de um quadrado de lado 9 cm?",o:["18 cm²","36 cm²","81 cm²","90 cm²"],c:2},
+{d:"Matemática",q:"Quanto é 5000 - 1234?",o:["3766","3866","4766","3666"],c:0},
+{d:"Matemática",q:"Qual fração representa 0,25?",o:["1/2","1/3","1/4","1/5"],c:2},
+{d:"Matemática",q:"Quanto é 1728 ÷ 12?",o:["134","144","154","164"],c:1},
+{d:"Matemática",q:"Qual é o sucessor de 9999?",o:["9998","10 000","10 001","99 999"],c:1},
+{d:"Matemática",q:"Qual é o dobro de 3,5?",o:["6,0","6,5","7,0","7,5"],c:2},
+{d:"Ciências",q:"Qual gás as plantas absorvem na fotossíntese?",o:["Oxigênio","Gás carbônico","Nitrogênio","Hidrogênio"],c:1},
+{d:"Geografia",q:"Qual é a capital do estado de Minas Gerais?",o:["Belo Horizonte","São Paulo","Rio de Janeiro","Salvador"],c:0},
+{d:"Matemática",q:"Quanto é 15 x 15?",o:["215","225","235","245"],c:1},
+{d:"Matemática",q:"Quanto é 1 - 0,25?",o:["0,25","0,65","0,75","0,85"],c:2},
+{d:"Ciências",q:"Quantos mililitros tem 1 litro?",o:["10","100","1000","10 000"],c:2},
+{d:"Matemática",q:"Quanto é 432 ÷ 8?",o:["44","54","64","56"],c:1},
+{d:"Matemática",q:"Qual é o número romano que representa 100?",o:["L","C","D","M"],c:1},
+{d:"Matemática",q:"Quanto é 999 + 1?",o:["100","1000","1001","9990"],c:1},
+{d:"Matemática",q:"Qual é o quádruplo de 25?",o:["50","75","100","125"],c:2}
+]
+]},
+"5": { bimestres: [
+[
+{d:"Matemática",q:"Quanto é 45 678 + 23 456?",o:["68 134","69 134","69 024","79 134"],c:1},
+{d:"Matemática",q:"Quanto é 100 000 - 45 678?",o:["54 322","54 332","55 322","64 322"],c:0},
+{d:"Matemática",q:"Quanto é 2345 x 6?",o:["12 070","13 070","14 070","14 170"],c:2},
+{d:"Matemática",q:"Quanto é 4896 ÷ 12?",o:["308","408","418","508"],c:1},
+{d:"Matemática",q:"Qual é o valor posicional do 8 em 8 452 190?",o:["8000","80 000","800 000","8 000 000"],c:3},
+{d:"Matemática",q:"Qual é o MMC de 4 e 6?",o:["6","10","12","24"],c:2},
+{d:"Matemática",q:"Qual é o MDC de 12 e 18?",o:["3","6","9","12"],c:1},
+{d:"Matemática",q:"Quanto é 2/5 + 1/5?",o:["3/10","3/5","2/5","1/5"],c:1},
+{d:"Matemática",q:"Quanto é 0,75 + 0,25?",o:["0,90","0,95","1","1,10"],c:2},
+{d:"Ciências",q:"Quantos ossos tem o corpo humano adulto?",o:["106","206","306","406"],c:1},
+{d:"Matemática",q:"Qual é a raiz quadrada de 144?",o:["10","11","12","14"],c:2},
+{d:"Matemática",q:"Qual destes números é primo?",o:["21","23","25","27"],c:1},
+{d:"Matemática",q:"Quanto é 15% de 200?",o:["15","20","30","40"],c:2},
+{d:"História",q:"Em que ano foi proclamada a República no Brasil?",o:["1500","1822","1889","1945"],c:2},
+{d:"Matemática",q:"Quanto é 7/10 em número decimal?",o:["0,07","0,7","7,0","0,17"],c:1},
+{d:"Matemática",q:"Qual é o perímetro de um retângulo de 12 cm por 8 cm?",o:["20 cm","40 cm","96 cm","48 cm"],c:1},
+{d:"Matemática",q:"Qual é a área de um triângulo de base 10 cm e altura 6 cm?",o:["16 cm²","30 cm²","60 cm²","36 cm²"],c:1},
+{d:"Matemática",q:"Quanto é 25 x 25?",o:["525","575","625","675"],c:2}
+],
+[
+{d:"Matemática",q:"Quanto é 34 567 + 65 433?",o:["99 000","99 990","100 000","100 100"],c:2},
+{d:"Matemática",q:"Quanto é 12 000 - 4567?",o:["7433","7533","8433","7333"],c:0},
+{d:"Matemática",q:"Quanto é 1234 x 8?",o:["8872","9872","9972","9772"],c:1},
+{d:"Matemática",q:"Quanto é 7776 ÷ 6?",o:["1196","1296","1396","1496"],c:1},
+{d:"Matemática",q:"45% escrito em número decimal é:",o:["0,045","0,45","4,5","45,0"],c:1},
+{d:"Matemática",q:"A fração irredutível de 18/24 é:",o:["2/3","3/4","4/5","5/6"],c:1},
+{d:"Matemática",q:"Quanto é 1,5 x 4?",o:["4,5","5,0","6,0","6,5"],c:2},
+{d:"Matemática",q:"Qual é o MMC de 6 e 8?",o:["12","18","24","48"],c:2},
+{d:"Matemática",q:"Qual é o MDC de 24 e 36?",o:["6","8","12","18"],c:2},
+{d:"Matemática",q:"Quanto é 5/8 - 2/8?",o:["3/8","7/8","3/16","2/8"],c:0},
+{d:"Matemática",q:"Qual é a raiz quadrada de 225?",o:["12","13","15","25"],c:2},
+{d:"Matemática",q:"Quanto é 20% de 350?",o:["35","50","70","90"],c:2},
+{d:"Ciências",q:"Qual planeta é conhecido como planeta vermelho?",o:["Vênus","Marte","Júpiter","Saturno"],c:1},
+{d:"Geografia",q:"Qual é a capital do estado da Bahia?",o:["Recife","Salvador","Fortaleza","Natal"],c:1},
+{d:"Matemática",q:"Quanto é 1/2 + 1/4?",o:["2/6","3/4","1/6","2/4"],c:1},
+{d:"Matemática",q:"Qual é o volume de um cubo de aresta 3 cm?",o:["9 cm³","18 cm³","27 cm³","36 cm³"],c:2},
+{d:"Matemática",q:"Quanto é 1000 ÷ 25?",o:["25","40","45","50"],c:1},
+{d:"Português",q:"Qual é o antônimo de GENEROSO?",o:["Egoísta","Bondoso","Gentil","Solidário"],c:0}
+],
+[
+{d:"Matemática",q:"Quanto é 45 000 ÷ 90?",o:["50","500","5000","5"],c:1},
+{d:"Matemática",q:"Quanto é 123 456 + 654 321?",o:["777 777","776 777","787 777","778 777"],c:0},
+{d:"Matemática",q:"Quanto é 25% de 800?",o:["100","150","200","250"],c:2},
+{d:"Matemática",q:"Qual é a raiz cúbica de 27?",o:["2","3","9","13"],c:1},
+{d:"Matemática",q:"Quanto é 0,5 x 0,5?",o:["0,10","0,25","0,5","1,0"],c:1},
+{d:"Matemática",q:"A fração equivalente a 0,6 é:",o:["3/5","6/5","1/6","5/6"],c:0},
+{d:"História",q:"Quem foi o primeiro presidente do Brasil?",o:["Deodoro da Fonseca","Getúlio Vargas","Dom Pedro II","Juscelino Kubitschek"],c:0},
+{d:"Matemática",q:"Qual é o MMC de 10 e 15?",o:["20","25","30","60"],c:2},
+{d:"Matemática",q:"Quanto é 3/4 + 1/4?",o:["4/8","1","2/4","3/8"],c:1},
+{d:"Matemática",q:"Quanto é 5²?",o:["10","20","25","55"],c:2},
+{d:"Português",q:"Na frase “Ele é forte como um touro”, há uma:",o:["Comparação","Metonímia","Ironia","Hipérbole"],c:0},
+{d:"Matemática",q:"7/8 em número decimal é:",o:["0,78","0,875","0,87","0,85"],c:1},
+{d:"Matemática",q:"Quanto é 40% de 250?",o:["50","75","100","125"],c:2},
+{d:"Matemática",q:"Qual é o triplo de 2,5?",o:["5,0","6,5","7,5","8,5"],c:2},
+{d:"Matemática",q:"Quanto é 6789 x 3?",o:["19 367","20 367","20 467","21 367"],c:1},
+{d:"Ciências",q:"Qual é o principal órgão do sistema respiratório?",o:["Pulmão","Fígado","Rim","Estômago"],c:0},
+{d:"Matemática",q:"Qual é o MDC de 15 e 25?",o:["3","5","10","15"],c:1},
+{d:"Matemática",q:"Qual é o dobro de 12 500?",o:["24 000","25 000","26 000","27 500"],c:1}
+]
+]}
+};
+
+const ANOS = [
+  {id:"pre", nome:"Pré-escola", emoji:"🧸", cor:"#ff7eb3"},
+  {id:"1",   nome:"1º ano",     emoji:"✏️", cor:"#ffa93d"},
+  {id:"2",   nome:"2º ano",     emoji:"📚", cor:"#3fc1b0"},
+  {id:"3",   nome:"3º ano",     emoji:"🔍", cor:"#5b8def"},
+  {id:"4",   nome:"4º ano",     emoji:"🚀", cor:"#a06cd5"},
+  {id:"5",   nome:"5º ano",     emoji:"🎯", cor:"#2ec4b6"}
+];
+const LETRAS = ["A","B","C","D"];
+const CHAVE_STORAGE = "saberKidsProgresso_v1";
+const estado = { ano:null, bim:null, questoes:[], idx:0, acertos:0, erros:[], respondida:false, selecionada:null };
+const tela = document.getElementById("tela");
+const anoTag = document.getElementById("anoTag");
+
+function embaralhar(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function carregarProgresso(){try{return JSON.parse(localStorage.getItem(CHAVE_STORAGE))||{}}catch(e){return{}}}
+function salvarProgresso(p){try{localStorage.setItem(CHAVE_STORAGE,JSON.stringify(p))}catch(e){}}
+function setCor(c){document.documentElement.style.setProperty("--cor",c)}
+function infoAno(id){return ANOS.find(a=>a.id===id)}
+function prepararQuestao(q){const ops=q.o.map((texto,i)=>({texto,correta:i===q.c}));return{d:q.d,q:q.q,opcoes:embaralhar(ops)}}
+
+function telaInicio(){
+  pararTexto();
+  estado.ano=null;estado.bim=null;setCor("#5b8def");anoTag.classList.remove("on");
+  const progresso=carregarProgresso();
+  tela.innerHTML=`
+    <section class="hero">
+      <h1>Olá, pequeno aprendiz! 👋</h1>
+      <p>Escolha o seu ano escolar e comece a aventura do conhecimento.
+         3 bimestres com 18 questões em cada um.</p>
+    </section>
+    <div class="grid-anos">
+      ${ANOS.map(a=>{
+        const bims=CONTEUDO[a.id].bimestres;
+        const totalQ=bims.reduce((s,b)=>s+b.length,0);
+        let acertosTotais=0;
+        bims.forEach((_,i)=>{acertosTotais+=progresso[a.id+"-"+i]||0});
+        const pct=Math.round((acertosTotais/totalQ)*100);
+        return `<button class="card-ano" data-acao="ano" data-ano="${a.id}" style="--c:${a.cor}">
+          <span class="emoji">${a.emoji}</span>
+          <span class="nome">${a.nome}</span>
+          <span class="sub">${bims.length} bimestres • ${totalQ} questões</span>
+          <span class="barra-mini"><i style="width:${pct}%"></i></span>
+        </button>`;
+      }).join("")}
+    </div>`;
+}
+
+function abrirBimestres(anoId){
+  pararTexto();
+  estado.ano=anoId;const a=infoAno(anoId);setCor(a.cor);
+  anoTag.textContent=a.emoji+" "+a.nome;anoTag.classList.add("on");
+  const progresso=carregarProgresso();const bims=CONTEUDO[anoId].bimestres;
+  const ordinais=["1º","2º","3º"];
+  tela.innerHTML=`
+    <div class="quiz-topo">
+      <button class="btn-icone" data-acao="inicio" title="Voltar">←</button>
+      <div style="flex:1">
+        <h2 style="font-size:1.15rem;font-weight:900">${a.emoji} ${a.nome}</h2>
+        <p style="font-size:.85rem;color:#7b8aa5;font-weight:700">Escolha um bimestre para começar</p>
+      </div>
+    </div>
+    <div class="bims">
+      ${bims.map((lista,i)=>{
+        const feito=progresso[anoId+"-"+i]||0;
+        const pontos=Array.from({length:6},(_,k)=>
+          `<i class="${(k<Math.round(feito/lista.length*6))?"on":""}"></i>`).join("");
+        return `<button class="card-bim" data-acao="bim" data-bim="${i}">
+          <span class="tit">${ordinais[i]} Bimestre</span>
+          <span class="qtd">${lista.length} questões</span>
+          <span class="mini"><span class="pontos">${pontos}</span>
+            ${feito?feito+"/"+lista.length:"Não iniciado"}
+          </span>
+        </button>`;
+      }).join("")}
+    </div>`;
+}
+
+function iniciarQuiz(anoId,bimIdx){
+  pararTexto();
+  estado.ano=anoId;estado.bim=bimIdx;
+  estado.questoes=CONTEUDO[anoId].bimestres[bimIdx].map(prepararQuestao);
+  estado.idx=0;estado.acertos=0;estado.erros=[];estado.respondida=false;estado.selecionada=null;
+  renderQuestao();
+}
+
+function renderQuestao(){
+  const q=estado.questoes[estado.idx];const total=estado.questoes.length;
+  const pct=(estado.idx/total)*100;
+  const correta=q.opcoes.findIndex(o=>o.correta);
+  const a=infoAno(estado.ano);const ordinais=["1º","2º","3º"];
+  let opcoesHTML=q.opcoes.map((o,i)=>{
+    let cls="opcao";let icone="";
+    if(estado.respondida){
+      if(i===correta){cls+=" correta";icone='<span class="icone">✔</span>'}
+      else if(i===estado.selecionada){cls+=" errada";icone='<span class="icone">✘</span>'}
+      else cls+=" apagada";
+    }
+    return `<button class="${cls}" data-acao="opcao" data-i="${i}" ${estado.respondida?"disabled":""}>
+      <span class="letra">${LETRAS[i]}</span>
+      <span class="txt">${o.texto}</span>
+      ${icone}
+    </button>`;
+  }).join("");
+  let feedbackHTML="";
+  if(estado.respondida){
+    const acertou=estado.selecionada===correta;
+    feedbackHTML=`<div class="feedback ${acertou?"ok":"erro"}">
+        <strong>${acertou?"🎉 Muito bem! Você acertou!":"😅 Quase! A resposta certa é: <em>"+q.opcoes[correta].texto+"</em>"}</strong>
+        <button class="btn-proxima" data-acao="proxima">
+          ${estado.idx===total-1?"Ver resultado 🏁":"Próxima →"}
+        </button>
+      </div>`;
+  }
+  tela.innerHTML=`
+    <div class="quiz-topo">
+      <button class="btn-icone" data-acao="sair" title="Sair">←</button>
+      <div class="trilha"><i style="width:${pct}%"></i></div>
+      <div class="placar">✅ ${estado.acertos}</div>
+    </div>
+    <div class="card-questao">
+      <div class="card-questao-header">
+        <span class="badge">${q.d} • ${a.emoji} ${a.nome} • ${ordinais[estado.bim]}</span>
+        <button class="btn-ouvir" data-acao="ouvir">🔊 Ouvir</button>
+      </div>
+      <h2>${q.q}</h2>
+      <div class="opcoes">${opcoesHTML}</div>
+      ${feedbackHTML}
+    </div>
+    <p style="text-align:center;font-size:.85rem;font-weight:800;color:#93a2bb;margin-top:16px">
+      Questão ${estado.idx+1} de ${total}
+    </p>`;
+}
+
+function responder(i){
+  if(estado.respondida)return;
+  pararTexto();
+  const q=estado.questoes[estado.idx];
+  const correta=q.opcoes.findIndex(o=>o.correta);
+  estado.respondida=true;estado.selecionada=i;
+  if(i===correta){
+    estado.acertos++;
+    falarTexto("Muito bem! Você acertou!");
+  } else {
+    estado.erros.push({pergunta:q.q,correta:q.opcoes[correta].texto,marcada:q.opcoes[i].texto});
+    falarTexto("Quase! A resposta certa é: " + q.opcoes[correta].texto);
+  }
+  renderQuestao();
+}
+
+function proximaQuestao(){
+  pararTexto();
+  if(estado.idx<estado.questoes.length-1){
+    estado.idx++;estado.respondida=false;estado.selecionada=null;renderQuestao();
+  }else{telaResultado()}
+}
+
+function telaResultado(){
+  pararTexto();
+  const total=estado.questoes.length;const acertos=estado.acertos;
+  const pct=Math.round((acertos/total)*100);
+  const a=infoAno(estado.ano);const ordinais=["1º","2º","3º"];
+  let estrelas,msg;
+  if(acertos>=16){estrelas="⭐⭐⭐";msg="Excelente! Você arrasou!"}
+  else if(acertos>=12){estrelas="⭐⭐";msg="Muito bem! Continue assim!"}
+  else if(acertos>=9){estrelas="⭐";msg="Bom trabalho! Dá para melhorar!"}
+  else{estrelas="🌱";msg="Continue praticando, você vai conseguir!"}
+  falarTexto(msg + " Você acertou " + acertos + " de " + total + " questões.");
+
+  const progresso=carregarProgresso();const chave=estado.ano+"-"+estado.bim;
+  if(!progresso[chave]||progresso[chave]<acertos)progresso[chave]=acertos;
+  salvarProgresso(progresso);
+  const revisaoHTML=estado.erros.length?`
+    <div class="revisao">
+      <h3>📖 Vamos revisar o que erramos?</h3>
+      ${estado.erros.map(e=>`
+        <div class="item-erro">
+          <div class="p">${e.pergunta}</div>
+          <div class="r">✔ Resposta correta: ${e.correta}</div>
+          <div class="m">✘ Sua resposta: ${e.marcada}</div>
+        </div>`).join("")}
+    </div>`:"";
+  tela.innerHTML=`
+    <div class="resultado">
+      <div class="estrelas">${estrelas}</div>
+      <h2>${msg}</h2>
+      <p class="msg">${a.emoji} ${a.nome} • ${ordinais[estado.bim]} Bimestre</p>
+      <div class="circulo" style="--p:${pct}">
+        <div><div class="num">${acertos}</div><div class="de">de ${total}</div></div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-primario" data-acao="refazer">🔁 Jogar de novo</button>
+        <button class="btn btn-secundario" data-acao="voltar-bims">📚 Outro bimestre</button>
+        <button class="btn btn-secundario" data-acao="inicio">🏠 Início</button>
+      </div>
+      ${revisaoHTML}
+    </div>`;
+}
+
+tela.addEventListener("click",(e)=>{
+  const b=e.target.closest("[data-acao]");if(!b)return;
+  const acao=b.dataset.acao;
+  switch(acao){
+    case "ano":abrirBimestres(b.dataset.ano);break;
+    case "bim":iniciarQuiz(estado.ano,Number(b.dataset.bim));break;
+    case "ouvir":
+      const qAtual = estado.questoes[estado.idx];
+      falarTexto(qAtual.q + ". Opções: " + qAtual.opcoes.map((op,idx)=>LETRAS[idx] + ": " + op.texto).join(", "));
+      break;
+    case "opcao":responder(Number(b.dataset.i));break;
+    case "proxima":proximaQuestao();break;
+    case "refazer":iniciarQuiz(estado.ano,estado.bim);break;
+    case "voltar-bims":abrirBimestres(estado.ano);break;
+    case "inicio":telaInicio();break;
+    case "sair":if(confirm("Deseja sair do quiz? O progresso desta tentativa será perdido."))abrirBimestres(estado.ano);break;
+  }
+});
+
+telaInicio();
+</script>
+</body>
+</html>

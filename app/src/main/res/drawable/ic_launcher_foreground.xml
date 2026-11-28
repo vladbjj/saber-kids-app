@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Chapéu de Formatura / Capelinho Estudantil -->
+    <!-- Topo do chapéu (losango) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32 L26,45 L54,58 L82,45 Z"/>
+    <!-- Base da cabeça -->
+    <path
+        android:fillColor="#E6EEF8"
+        android:pathData="M38,51.5 L38,64 C38,71 45,76 54,76 C63,76 70,71 70,64 L70,51.5 L54,59 Z"/>
+    <!-- Cordão / Pingente (tassel) -->
+    <path
+        android:fillColor="#FFA93D"
+        android:pathData="M78,47 L78,66 C77,68 81,68 80,66 L80,48 Z"/>
+    <path
+        android:fillColor="#FFA93D"
+        android:pathData="M77,66 A3,3 0 1,0 81,66 A3,3 0 1,0 77,66 Z"/>
+    <!-- Estrela dourada de conquista no canto -->
+    <path
+        android:fillColor="#FFD13B"
+        android:pathData="M54,20 L56.5,26.5 L63.5,26.8 L58,31 L60,37.5 L54,33.5 L48,37.5 L50,31 L44.5,26.8 L51.5,26.5 Z"/>
+</vector>
