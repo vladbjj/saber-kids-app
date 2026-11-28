@@ -1,0 +1,107 @@
+name: Build Google Play Release (AAB & APK)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Signed AAB & APK (SDK 36)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Instalar Pillow e Gerar Ícones Oficiais (512x512 e Mipmaps)
+        run: |
+          pip install pillow
+          python gerar_icones.py
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Chave de Release Permanente e Certificado PEM
+        run: |
+          KEY_FILE="release.keystore"
+          ALIAS="saberkids"
+          PASS="saberkids2026"
+
+          if [ -n "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" ]; then
+            echo "Decodificando keystore permanente cadastrada nos Secrets..."
+            echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > $KEY_FILE
+          else
+            echo "Gerando keystore de release permanente de 10.000 dias..."
+            keytool -genkeypair -v \
+              -keystore $KEY_FILE \
+              -alias $ALIAS \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass $PASS \
+              -keypass $PASS \
+              -dname "CN=Saber Kids, OU=Educacao, O=SaberKids, L=Sao Paulo, ST=SP, C=BR"
+          fi
+
+          echo "Exportando upload_certificate.pem para o Google Play App Signing..."
+          keytool -export -rfc \
+            -keystore $KEY_FILE \
+            -alias $ALIAS \
+            -storepass $PASS \
+            -file upload_certificate.pem
+
+          echo "KEYSTORE_FILE=$(pwd)/$KEY_FILE" >> $GITHUB_ENV
+          echo "KEYSTORE_PASSWORD=$PASS" >> $GITHUB_ENV
+          echo "KEY_ALIAS=$ALIAS" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=$PASS" >> $GITHUB_ENV
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Compilar AAB (Google Play Store) e APK
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleRelease bundleRelease --stacktrace
+          else
+            gradle assembleRelease bundleRelease --stacktrace
+          fi
+
+      - name: Upload AAB (Pacote Oficial para Google Play)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaberKids-GooglePlay-AAB
+          path: app/build/outputs/bundle/release/*.aab
+
+      - name: Upload APK Assinado
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaberKids-Release-APK
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Upload Certificado PEM (Google Play App Signing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: GooglePlay-upload_certificate-pem
+          path: upload_certificate.pem
+
+      - name: Upload Ícone Oficial Play Store 512x512
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaberKids-PlayStore-Icon-512x512
+          path: store/playstore-icon-512.png
+
+      - name: Backup do Keystore Permanente
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaberKids-Release-Keystore-Backup
+          path: release.keystore
